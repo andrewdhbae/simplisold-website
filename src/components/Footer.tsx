@@ -1,12 +1,22 @@
 import Link from "next/link";
-import { ContactActions } from "@/components/ContactActions";
 import { HeroTrust } from "@/components/HeroTrust";
 import { Logo } from "@/components/Logo";
-import { PhoneAboveUrl } from "@/components/PhoneAboveUrl";
-import { getMailtoHref, siteConfig } from "@/config/site";
+import {
+  formatPhoneDisplay,
+  getContactPhone,
+  getMailtoHref,
+  getPhoneHref,
+  getSmsHref,
+  siteConfig,
+} from "@/config/site";
 import { markets } from "@/lib/markets";
 
 export function Footer() {
+  const phone = getContactPhone();
+  const display = formatPhoneDisplay(phone);
+  const telHref = getPhoneHref(phone);
+  const smsHref = getSmsHref(phone);
+
   return (
     <footer className="bg-[#1E3A8A] pb-[calc(7.5rem+env(safe-area-inset-bottom))] text-left text-blue-50 md:pb-0">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-left sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-[1.2fr_1fr_1fr]">
@@ -17,18 +27,41 @@ export function Footer() {
               Selling made simple.
             </p>
             <p className="mt-1 text-sm leading-5 text-[#BFDBFE]">
-              Direct Cash Home Buyers Since 2016
+              Direct Cash Home Buyers Since 2007
             </p>
           </div>
-          <PhoneAboveUrl tone="dark" />
-          <HeroTrust variant="footer" />
-          <ContactActions variant="footer" />
+          <div className="mt-4">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <a
+                href={telHref}
+                className="inline-flex min-h-11 items-center text-[1.35rem] font-extrabold tabular-nums tracking-tight text-white sm:text-2xl"
+              >
+                {display}
+              </a>
+              <div className="flex items-center gap-2">
+                <a
+                  href={telHref}
+                  className="inline-flex min-h-9 items-center justify-center rounded-full border border-white/40 px-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                >
+                  Call
+                </a>
+                <a
+                  href={smsHref}
+                  className="inline-flex min-h-9 items-center justify-center rounded-full border border-white/40 px-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                >
+                  Text
+                </a>
+              </div>
+            </div>
+            <p className="mt-1 text-sm text-blue-100">{siteConfig.domain}</p>
+          </div>
           <p className="mt-3 text-sm">
             <span className="text-blue-100">Email: </span>
             <a href={getMailtoHref()} className="inline-flex min-h-11 items-center font-semibold text-white hover:underline md:min-h-0">
               {siteConfig.email}
             </a>
           </p>
+          <HeroTrust variant="footer" />
         </div>
 
         <div>

@@ -28,7 +28,7 @@ export function WhySell() {
               Why homeowners sell to SimpliSold
             </h2>
             <p className="mt-4 max-w-2xl text-slate">
-              SimpliSold has closed 400+ properties since 2016. A cash sale is
+              SimpliSold has closed 320+ properties since 2007. A cash sale is
               a tradeoff: speed, certainty, and an as-is purchase in exchange
               for a price that is usually below a fully prepared listing. We
               keep that math visible, and you’ll talk to a real local person,

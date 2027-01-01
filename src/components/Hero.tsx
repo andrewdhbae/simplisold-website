@@ -17,7 +17,7 @@ type HeroProps = {
 
 export function Hero({
   headline = "Sell Your House Fast — Get a Fair Cash Offer in 24 Hours",
-  subhead = "Selling made simple. SimpliSold buys houses strictly as-is. Skip repairs, showings, and agent commissions. Tell us about the property and we will send a fair written cash offer you can accept or decline.",
+  subhead = "SimpliSold buys houses strictly as-is. Skip repairs, showings, and agent commissions. Tell us about the property and we will send a fair written cash offer you can accept or decline.",
   marketSlug,
   eyebrow = "DIRECT CASH HOME BUYERS",
 }: HeroProps) {

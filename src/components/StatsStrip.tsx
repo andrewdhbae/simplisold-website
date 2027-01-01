@@ -1,10 +1,10 @@
 const stats = [
   {
-    value: "Since 2016",
+    value: "Since 2007",
     label: "Direct cash home buyers",
   },
   {
-    value: "400+",
+    value: "320+",
     label: "Properties closed",
   },
   {

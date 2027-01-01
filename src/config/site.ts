@@ -4,9 +4,9 @@ export const siteConfig = {
   domain: "simplisoldusa.com",
   url: "https://simplisoldusa.com",
   email: "contact@simplisoldusa.com",
-  phoneDisplay: "(777) 777-7777",
-  phoneTel: "tel:7777777777",
-  phoneSms: "sms:7777777777",
+  phoneDisplay: "(855) 780-0775",
+  phoneTel: "tel:+18557800775",
+  phoneSms: "sms:+18557800775",
   tagline: "Selling made simple.",
   description:
     "Selling made simple. SimpliSold is a direct cash home buyer. Get a fair written cash offer in 24 hours, sell strictly as-is, and close in as little as 14 days or on your timeline.",
@@ -86,20 +86,27 @@ export function getContactPhone(): string {
   return siteConfig.phoneDisplay;
 }
 
+function toUsDialNumber(phone: string): string | null {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length === 10) return `+1${digits}`;
+  if (digits.length === 11 && digits.startsWith("1")) return `+${digits}`;
+  return null;
+}
+
 export function getPhoneHref(phone: string = getContactPhone()): string {
-  const digits = phone.replace(/[^\d+]/g, "");
-  if (!digits || phone === siteConfig.phoneDisplay) {
+  const dial = toUsDialNumber(phone);
+  if (!dial || phone === siteConfig.phoneDisplay) {
     return siteConfig.phoneTel;
   }
-  return `tel:${digits}`;
+  return `tel:${dial}`;
 }
 
 export function getSmsHref(phone: string = getContactPhone()): string {
-  const digits = phone.replace(/[^\d+]/g, "");
-  if (!digits || phone === siteConfig.phoneDisplay) {
+  const dial = toUsDialNumber(phone);
+  if (!dial || phone === siteConfig.phoneDisplay) {
     return siteConfig.phoneSms;
   }
-  return `sms:${digits}`;
+  return `sms:${dial}`;
 }
 
 export function formatPhoneDisplay(phone: string): string {
