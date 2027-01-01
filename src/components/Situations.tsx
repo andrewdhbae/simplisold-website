@@ -43,7 +43,7 @@ export function Situations() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-white shadow-blue">
             <Image
               src="/images/situations-home.jpg"
-              alt="Lived-in single-family home with a front porch and yard"
+              alt="Dated single-story home with a dry lawn that needs cosmetic work"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"

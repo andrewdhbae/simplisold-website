@@ -38,7 +38,7 @@ export function WhySell() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line shadow-blue">
             <Image
               src="/images/why-sell-home.jpg"
-              alt="Bright modern single-family home with a white exterior and blue sky"
+              alt="Single-story stucco ranch home with a tile roof and desert landscaping"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"

@@ -3,6 +3,12 @@
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ContactActions } from "@/components/ContactActions";
+import {
+  formatPhoneDisplay,
+  getContactPhone,
+  getPhoneHref,
+  getSmsHref,
+} from "@/config/site";
 import { formatUsPhone } from "@/lib/lead";
 
 type LeadFormProps = {
@@ -234,9 +240,9 @@ export function LeadForm({ marketSlug }: LeadFormProps) {
   return (
     <div
       ref={panelRef}
-      className="scroll-mt-24 overflow-hidden rounded-3xl border border-white/50 bg-white p-4 pb-6 shadow-[0_24px_60px_rgba(30,64,175,0.18)] sm:p-5"
+      className="scroll-mt-24 overflow-hidden rounded-3xl border border-white/50 bg-white p-4 pb-4 shadow-[0_24px_60px_rgba(30,64,175,0.18)] sm:p-5"
     >
-      <div className="relative min-h-[22rem]">
+      <div className={`relative ${step === 1 ? "md:min-h-[22rem]" : "min-h-[22rem]"}`}>
         {step === 1 ? (
           <form onSubmit={goToStep2} className="lead-step space-y-3 [color-scheme:light]">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-trust">
@@ -327,7 +333,31 @@ export function LeadForm({ marketSlug }: LeadFormProps) {
             <p className="text-center text-xs leading-5 text-slate-muted">
               No obligation. We&apos;ll never share your info.
             </p>
-            <ContactActions variant="form" />
+            <p className="text-center text-xs leading-5 text-slate md:hidden">
+              Prefer to talk?{" "}
+              <a
+                href={getPhoneHref(getContactPhone())}
+                className="text-trust underline decoration-trust/40 underline-offset-2"
+              >
+                Call
+              </a>{" "}
+              or{" "}
+              <a
+                href={getSmsHref(getContactPhone())}
+                className="text-trust underline decoration-trust/40 underline-offset-2"
+              >
+                text
+              </a>{" "}
+              <a
+                href={getPhoneHref(getContactPhone())}
+                className="text-trust underline decoration-trust/40 underline-offset-2"
+              >
+                {formatPhoneDisplay(getContactPhone())}
+              </a>
+            </p>
+            <div className="hidden md:block">
+              <ContactActions variant="form" />
+            </div>
           </form>
         ) : null}
 

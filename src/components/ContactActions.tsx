@@ -19,18 +19,18 @@ export function ContactActions({ variant = "header" }: ContactActionsProps) {
 
   if (variant === "form") {
     return (
-      <div className="rounded-2xl border border-line bg-ice px-3 py-3 text-center">
+      <div className="rounded-2xl border border-line bg-ice px-3 py-2 text-center">
         <p className="text-sm font-semibold text-navy">Prefer to talk now?</p>
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <div className="mt-1.5 flex items-center justify-center gap-2">
           <a
             href={telHref}
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-trust px-3 text-sm font-semibold text-white transition hover:bg-trust-bright"
+            className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full border border-trust bg-white px-3.5 text-sm font-semibold text-trust transition hover:bg-ice"
           >
             Call Now
           </a>
           <a
             href={smsHref}
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-trust bg-white px-3 text-sm font-semibold text-trust transition hover:bg-ice"
+            className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full border border-trust bg-white px-3.5 text-sm font-semibold text-trust transition hover:bg-ice"
           >
             Text Now
           </a>

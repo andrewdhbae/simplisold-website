@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navLinks } from "@/config/site";
+import { getContactPhone, getPhoneHref, navLinks } from "@/config/site";
 import { ContactActions } from "@/components/ContactActions";
 import { Logo } from "@/components/Logo";
 
@@ -11,6 +11,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const compact = pathname === "/offer";
+  const telHref = getPhoneHref(getContactPhone());
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white">
@@ -19,7 +20,9 @@ export function Header() {
 
         {compact ? (
           <div className="ml-auto flex items-center">
-            <ContactActions variant="header" />
+            <div className="max-md:hidden md:contents">
+              <ContactActions variant="header" />
+            </div>
           </div>
         ) : (
           <>
@@ -46,7 +49,23 @@ export function Header() {
             </div>
 
             <div className="ml-auto flex min-w-0 items-center gap-1.5 lg:hidden">
-              <ContactActions variant="header" />
+              <div className="max-md:hidden md:contents">
+                <ContactActions variant="header" />
+              </div>
+              <a
+                href={telHref}
+                aria-label="Call (855) 780-0775"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-trust md:hidden"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M7.2 3.8c.4-.4 1-.5 1.5-.3l2.2 1c.5.2.8.7.8 1.2v2.1c0 .4-.2.8-.5 1.1L10 10.1c.8 1.6 2.3 3.1 3.9 3.9l1.2-1.2c.3-.3.7-.5 1.1-.5h2.1c.5 0 1 .3 1.2.8l1 2.2c.2.5.1 1.1-.3 1.5l-1.3 1.3c-.4.4-1 .6-1.6.5-3.3-.5-6.4-2.4-8.8-4.8S4.4 8.6 3.9 5.3c-.1-.6.1-1.2.5-1.6L7.2 3.8Z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
               <button
                 type="button"
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-navy"
